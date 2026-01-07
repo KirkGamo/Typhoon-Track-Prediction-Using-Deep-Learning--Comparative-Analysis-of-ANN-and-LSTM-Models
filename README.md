@@ -61,12 +61,34 @@ pip install -r requirements.txt
 
 ### Running the System
 
-Execute the main script:
+#### Web-Based Interface (Recommended)
+
+Launch the Streamlit web application:
+```bash
+streamlit run streamlit_app.py
+```
+
+Or use the provided batch file (Windows):
+```bash
+run_streamlit.bat
+```
+
+The web interface will open automatically in your browser at `http://localhost:8501`
+
+#### Command-Line Interface
+
+Alternatively, use the CLI version:
 ```bash
 python main.py
 ```
 
-### Main Menu Options
+### Web Interface Features
+
+- **🔮 Prediction Page** - Interactive storm selection and prediction visualization
+- **🎓 Training Page** - Configure and train models with real-time progress
+- **ℹ️ About Page** - System information and documentation
+
+### Main Menu Options (CLI)
 
 1. **Train New Model** - Train an ANN model on selected historical storms
 2. **Make Prediction** - Use a trained model to predict typhoon positions
@@ -125,8 +147,21 @@ The interactive map displays:
 
 ## Example Workflow
 
+### Web Interface Workflow
+```
+1. Run: streamlit run streamlit_app.py
+2. Navigate to Training page
+3. Configure: 10 storms, window size 5, 1000 epochs
+4. Click "Start Training"
+5. View: Real-time training progress and loss curves
+6. Navigate to Prediction page
+7. Select: A typhoon storm from dropdown
+8. Click "Make Prediction"
+9. View: Interactive map with predictions and error metrics
+```
+
+### CLI Workflow
 ```python
-# Automated workflow
 1. Run: python main.py
 2. Select: Option 3 (Train and Predict)
 3. Configure: 10 storms, window size 5, 1000 epochs
