@@ -1,5 +1,6 @@
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
 
 % Packages
 \usepackage{cite}
@@ -11,6 +12,7 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{array}
+\usepackage{siunitx}
 \usepackage{listings}
 \usepackage{url}
 
@@ -36,47 +38,54 @@
 
 \author{\IEEEauthorblockN{Carl John Coopera}
 \IEEEauthorblockA{\textit{WVSU - CICT Computer Science Department} \\
-Artificial Neural Network Final Project \\
-January 7, 2026}}
+\textit{Artificial Neural Network Final Year Project}\\
+January 7, 2026\\
+carljohn.coopera@wvsu.edu.ph}
+}
 
 \maketitle
 
 \begin{abstract}
-This paper presents a comprehensive study on typhoon track prediction using deep learning techniques. We developed and evaluated two neural network architectures: a baseline feedforward Artificial Neural Network (ANN) and an advanced Long Short-Term Memory (LSTM) network. Using historical typhoon track data from the IBTrACS dataset covering the Western Pacific region, we trained both models to predict future typhoon positions based on historical trajectories. Our experimental results demonstrate that the LSTM model significantly outperforms the baseline ANN, achieving a 51\% reduction in mean prediction error (from 612 km to 300 km) and improving prediction accuracy at the 100 km threshold from 1.1\% to approximately 18\%. The improved performance is attributed to the LSTM's ability to capture temporal dependencies in sequential data, larger training dataset (150 storms vs. 10), and enhanced preprocessing techniques. This work provides a foundation for operational typhoon track forecasting systems and demonstrates the effectiveness of recurrent neural networks for meteorological prediction tasks.
+This report presents a comprehensive study on typhoon track prediction using deep learning techniques. We developed and evaluated two neural network architectures: a baseline feedforward Artificial Neural Network (ANN) and an advanced Long Short-Term Memory (LSTM) network. Using historical typhoon track data from the IBTrACS dataset covering the Western Pacific region, we trained both models to predict future typhoon positions based on historical trajectories. Our experimental results demonstrate that the LSTM model significantly outperforms the baseline ANN, achieving a 51\% reduction in mean prediction error (from 612 km to 300 km) and improving prediction accuracy at the 100 km threshold from 1.1\% to approximately 18\%. The improved performance is attributed to the LSTM's ability to capture temporal dependencies in sequential data, larger training dataset (150 storms vs. 10), and enhanced preprocessing techniques. This work provides a foundation for operational typhoon track forecasting systems and demonstrates the effectiveness of recurrent neural networks for meteorological prediction tasks.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Typhoon prediction, LSTM networks, deep learning, time series forecasting, recurrent neural networks, meteorological prediction
+Deep Learning, LSTM, Typhoon Prediction, Track Forecasting, Recurrent Neural Networks, Time Series Analysis, Meteorological Prediction
 \end{IEEEkeywords}
 
 \section{Introduction}
 
-\IEEEPARstart{T}{ropical} cyclones, known as typhoons in the Western Pacific region, represent one of nature's most destructive phenomena. Accurate prediction of typhoon trajectories is critical for disaster preparedness, evacuation planning, and minimizing loss of life and property. Traditional numerical weather prediction models, while sophisticated, are computationally expensive and require extensive meteorological expertise to interpret.
+\subsection{Background and Motivation}
 
-Recent advances in deep learning have opened new avenues for meteorological prediction tasks. Neural networks, particularly those designed for sequential data, have shown promise in capturing complex patterns in historical weather data. This paper explores the application of two neural network architectures—feedforward Artificial Neural Networks (ANN) and Long Short-Term Memory (LSTM) networks—for typhoon track prediction.
+Tropical cyclones, known as typhoons in the Western Pacific region, represent one of nature's most destructive phenomena. Accurate prediction of typhoon trajectories is critical for disaster preparedness, evacuation planning, and minimizing loss of life and property. Traditional numerical weather prediction models, while sophisticated, are computationally expensive and require extensive meteorological expertise to interpret.
+
+Recent advances in deep learning have opened new avenues for meteorological prediction tasks. Neural networks, particularly those designed for sequential data, have shown promise in capturing complex patterns in historical weather data. This project explores the application of two neural network architectures—feedforward Artificial Neural Networks (ANN) and Long Short-Term Memory (LSTM) networks—for typhoon track prediction.
 
 \subsection{Research Objectives}
 
-The primary objectives of this research are:
-
-\begin{enumerate}
-    \item Develop a baseline typhoon track prediction system using feedforward ANN
-    \item Implement an improved LSTM-based prediction model
-    \item Conduct comprehensive performance comparison between the two approaches
-    \item Evaluate prediction accuracy using distance-based error metrics
-    \item Identify key factors contributing to improved performance
-    \item Provide recommendations for future enhancements
-\end{enumerate}
+This research aims to develop and compare two neural network approaches for typhoon track prediction. The work begins by establishing a baseline typhoon track prediction system using a feedforward Artificial Neural Network, which provides a fundamental benchmark for performance evaluation. Building upon this foundation, an improved LSTM-based prediction model is implemented to leverage the temporal dependencies inherent in sequential weather data. Through comprehensive performance comparison between these two approaches, we evaluate prediction accuracy using distance-based error metrics to quantify improvements. The analysis extends to identifying key factors contributing to enhanced performance, ultimately providing evidence-based recommendations for future enhancements in deep learning-based typhoon forecasting systems.
 
 \subsection{Scope and Limitations}
 
-This study focuses on single-step position prediction (next 6-hour position) using historical track data only (latitude and longitude) from Western Pacific typhoons in the IBTrACS dataset, producing deterministic predictions. Limitations include no integration of meteorological features (wind speed, pressure, sea surface temperature), restriction to 6-hour ahead predictions, no ensemble forecasting methods, and computational constraints limiting model complexity.
+The scope of this study is deliberately constrained to enable focused analysis of neural network performance for typhoon track prediction. We concentrate on single-step position prediction, specifically forecasting the next 6-hour position of typhoons using only historical track data consisting of latitude and longitude coordinates. Our analysis draws exclusively from Western Pacific typhoons documented in the IBTrACS dataset, employing deterministic prediction methods rather than probabilistic forecasting approaches.
 
-\section{Related Work}
+Several important limitations characterize this work. Most notably, the models do not integrate additional meteorological features such as wind speed, atmospheric pressure, or sea surface temperature, focusing instead on purely positional trajectory learning. The prediction horizon is constrained to 6-hour ahead forecasts, and we do not employ ensemble forecasting methods that could potentially improve reliability. Furthermore, computational constraints have necessitated some limitations in model complexity, though this also ensures that the approaches remain practical for real-world implementation.
 
-Traditional approaches to tropical cyclone track prediction include statistical models like CLIPER (CLImatology and PERsistence) using historical climatology and storm persistence; dynamical models through Numerical Weather Prediction (NWP) solving atmospheric equations (e.g., GFS, ECMWF); and statistical-dynamical models combining statistical relationships with dynamical outputs. These methods typically achieve 24-hour forecast errors of 50-100 km for operational systems, but require significant computational resources and expert interpretation \cite{tc_forecasting}.
+\section{Literature Review and Related Work}
 
-Recent applications of machine learning in meteorology have explored neural networks for precipitation forecasting, Support Vector Machines for temperature prediction, Random Forests for severe weather detection, and deep learning for satellite image analysis. Previous studies have investigated feedforward networks for intensity prediction, Convolutional Neural Networks (CNNs) for satellite imagery analysis, Recurrent Neural Networks (RNNs) for track forecasting, and hybrid models combining multiple architectures \cite{dl_weather,typhoon_ml}.
+\subsection{Traditional Typhoon Forecasting Methods}
+
+Traditional approaches to tropical cyclone track prediction have evolved through several methodological paradigms. Statistical models, exemplified by CLIPER (CLImatology and PERsistence) systems, leverage historical climatology data and the tendency of storms to persist in their current state. These models provide baseline forecasts against which more sophisticated methods are evaluated. Dynamical models represent a more physically grounded approach, with Numerical Weather Prediction (NWP) systems such as GFS and ECMWF solving complex atmospheric equations to simulate storm evolution. Bridging these approaches, statistical-dynamical models combine empirical relationships with dynamical model outputs to harness the strengths of both methodologies.
+
+While these traditional methods typically achieve impressive 24-hour forecast errors of 50-100 km for operational systems, they demand significant computational resources and require extensive meteorological expertise for proper interpretation and application. This computational and expertise burden motivates the exploration of machine learning alternatives.
+
+\subsection{Machine Learning in Weather Prediction}
+
+The meteorological community has increasingly embraced machine learning techniques across diverse forecasting challenges. Neural networks have demonstrated particular promise in precipitation forecasting, learning complex patterns from historical weather data. Support Vector Machines have been successfully applied to temperature prediction tasks, offering robust performance through their margin-maximizing approach. Random Forests have proven effective for severe weather detection, leveraging ensemble decision trees to identify dangerous atmospheric conditions. More recently, deep learning architectures have revolutionized satellite image analysis, extracting meaningful meteorological features from raw imagery without explicit feature engineering.
+
+\subsection{Neural Networks for Tropical Cyclone Prediction}
+
+Previous research has explored various neural network architectures for different aspects of tropical cyclone forecasting. Feedforward networks have been applied to intensity prediction, learning relationships between atmospheric conditions and storm strength. Convolutional Neural Networks have excelled at satellite imagery analysis, automatically extracting spatial features indicative of storm structure and development. Recurrent Neural Networks, particularly suited for sequential data, have shown promise in track forecasting by capturing temporal evolution patterns. Increasingly, hybrid models that combine multiple architectural paradigms are being developed to leverage complementary strengths across different network types.
 
 Our work builds on these foundations by systematically comparing feedforward and recurrent architectures with comprehensive evaluation metrics.
 
@@ -84,56 +93,58 @@ Our work builds on these foundations by systematically comparing feedforward and
 
 \subsection{Dataset: IBTrACS}
 
-The International Best Track Archive for Climate Stewardship (IBTrACS) \cite{ibtracs} provides the most complete global collection of tropical cyclone data. For this study, we use data from the Western Pacific (WP) region in CSV format with 6-hour temporal resolution. Key variables include storm ID, latitude, longitude, timestamp, wind speed, and pressure.
+The International Best Track Archive for Climate Stewardship (IBTrACS) provides the most complete global collection of tropical cyclone data~\cite{ibtracs}. For this study, we use:
 
-The preprocessing pipeline includes: (1) storm selection filtering for minimum required observations, (2) missing value handling by removing incomplete records, (3) min-max normalization for latitude and longitude, (4) sliding window sequence generation, and (5) stratified 70\%/15\%/15\% train/validation/test split.
+\begin{itemize}
+    \item \textbf{Region}: Western Pacific (WP)
+    \item \textbf{Format}: CSV file (ibtracs.WP.list.v04r01.csv)
+    \item \textbf{Temporal Resolution}: 6-hour intervals
+    \item \textbf{Spatial Coverage}: Entire Western Pacific basin
+    \item \textbf{Key Variables}: Storm ID, latitude, longitude, timestamp, wind speed, pressure
+\end{itemize}
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=0.48\textwidth]{data_distribution.png}
-\caption{Spatial distribution of 150 typhoons in Western Pacific used for training and evaluation. The dataset covers diverse trajectories including straight-line, recurving, and erratic tracks.}
-\label{fig:data_dist}
-\end{figure}
+The preprocessing pipeline includes:
+
+\begin{enumerate}
+    \item \textbf{Storm Selection}: Filter storms with minimum required observations
+    \item \textbf{Missing Value Handling}: Remove incomplete records
+    \item \textbf{Normalization}: Min-max scaling for latitude and longitude
+    \item \textbf{Sequence Generation}: Create sliding window sequences
+    \item \textbf{Train/Validation/Test Split}: 70\%/15\%/15\% stratified split
+\end{enumerate}
 
 \subsection{Problem Formulation}
 
-Given a sequence of historical typhoon positions $\mathbf{X}_t = \{(lat_{t-w}, lon_{t-w}), \ldots, (lat_{t-1}, lon_{t-1})\}$, where $w$ is the window size, we predict the next position $\mathbf{y}_t = (lat_t, lon_t)$. The objective is to minimize the mean squared error:
+Given a sequence of historical typhoon positions:
+\begin{equation}
+    \mathbf{X}_t = \{(lat_{t-w}, lon_{t-w}), \ldots, (lat_{t-1}, lon_{t-1})\}
+\end{equation}
+
+where $w$ is the window size, predict the next position:
+\begin{equation}
+    \mathbf{y}_t = (lat_t, lon_t)
+\end{equation}
+
+The objective is to minimize the mean squared error:
 \begin{equation}
     \mathcal{L} = \frac{1}{N}\sum_{i=1}^{N} ||\mathbf{y}_i - \hat{\mathbf{y}}_i||^2
 \end{equation}
 
-We employ multiple evaluation metrics: Mean Distance Error (MDE) using Haversine distance in kilometers, Median Distance Error robust to outliers, Threshold Accuracy as percentage of predictions within threshold, Mean Absolute Error (MAE) in normalized coordinate space, and Root Mean Squared Error (RMSE) penalizing large errors. The Haversine distance is:
-\begin{equation}
-\begin{split}
-    d = 2R \arcsin\Bigg(&\sqrt{\sin^2\left(\frac{\Delta lat}{2}\right) + \\
-    &\cos(lat_1)\cos(lat_2)\sin^2\left(\frac{\Delta lon}{2}\right)}\Bigg)
-\end{split}
-\end{equation}
-where $R = 6371$ km is Earth's radius.
+We employ multiple complementary metrics for comprehensive evaluation of model performance. Mean Distance Error (MDE) calculated using the Haversine formula provides the primary metric, measuring great-circle distances in kilometers that account for Earth's spherical geometry. Median Distance Error offers a robust alternative that is less sensitive to outlier predictions. Threshold Accuracy quantifies the percentage of predictions falling within specified distance thresholds (e.g., 50 km, 100 km), providing operationally relevant performance indicators. Mean Absolute Error (MAE) computed in normalized coordinate space offers scale-independent assessment, while Root Mean Squared Error (RMSE) emphasizes larger prediction errors through quadratic penalization.
 
-\begin{table}[!t]
-\renewcommand{\arraystretch}{1.3}
-\caption{Evaluation Metrics Used for Model Comparison}
-\label{tab:eval_metrics}
-\centering
-\begin{tabular}{ll}
-\hline
-\textbf{Metric} & \textbf{Purpose} \\
-\hline
-MDE (km) & Geographic distance error \\
-Median Error (km) & Robust central tendency \\
-MAE & Normalized average error \\
-RMSE & Penalize large errors \\
-Threshold Accuracy & Practical usability \\
-\hline
-\end{tabular}
-\end{table}
+The Haversine distance is calculated as:
+\begin{equation}
+    d = 2R \arcsin\left(\sqrt{\sin^2\left(\frac{\Delta lat}{2}\right) + \cos(lat_1)\cos(lat_2)\sin^2\left(\frac{\Delta lon}{2}\right)}\right)
+\end{equation}
+
+where $R = 6371$ km is Earth's radius.
 
 \section{Baseline ANN Model}
 
 \subsection{Architecture}
 
-The baseline feedforward ANN consists of an input layer with $w \times 2$ features (window\_size × [lat, lon]), hidden layer 1 with 64 neurons and ReLU activation, hidden layer 2 with 32 neurons and ReLU activation, and an output layer with 2 neurons (predicted lat, lon) with linear activation (Fig.~\ref{fig:architectures}). The forward pass is computed as:
+The baseline Artificial Neural Network employs a classic feedforward architecture designed to learn the mapping from historical typhoon positions to future locations. The network accepts input vectors of dimension $w \times 2$, where $w$ represents the window size and the factor of 2 corresponds to latitude and longitude coordinates. This flattened sequential information passes through two hidden layers of decreasing size: the first containing 64 neurons and the second containing 32 neurons, both utilizing ReLU (Rectified Linear Unit) activation functions to introduce non-linearity. The network culminates in an output layer with 2 neurons employing linear activation, directly predicting the latitude and longitude of the next typhoon position.
+
 \begin{equation}
     \mathbf{h}_1 = \text{ReLU}(\mathbf{W}_1\mathbf{x} + \mathbf{b}_1)
 \end{equation}
@@ -144,58 +155,48 @@ The baseline feedforward ANN consists of an input layer with $w \times 2$ featur
     \hat{\mathbf{y}} = \mathbf{W}_3\mathbf{h}_2 + \mathbf{b}_3
 \end{equation}
 
-\begin{figure}[!t]
-\centering
-\fbox{\parbox{0.45\textwidth}{\centering
-ANN: Input(10) $\rightarrow$ Dense(64) $\rightarrow$ Dense(32) $\rightarrow$ Output(2)\\
-\vspace{0.3cm}
-LSTM: Input(10,2) $\rightarrow$ LSTM(128) $\rightarrow$ Dropout(0.3) $\rightarrow$\\
-LSTM(64) $\rightarrow$ Dropout(0.3) $\rightarrow$ Dense(2)
-}}
-\caption{Model architectures: ANN uses feedforward connections while LSTM employs recurrent connections for temporal memory.}
-\label{fig:architectures}
-\end{figure}
-
 \subsection{Training Configuration}
-
-Table~\ref{tab:ann_config} presents the ANN training hyperparameters. The model used a window size of 5 time steps, approximately 10 training storms, SGD optimizer with learning rate 0.001, batch size 32, 1000 epochs, MSE loss function, ReLU activation for hidden layers with linear output activation, and no regularization.
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.3}
 \caption{ANN Training Hyperparameters}
-\label{tab:ann_config}
+\label{tab:ann_hyperparams}
 \centering
 \begin{tabular}{ll}
 \hline
-\textbf{Parameter} & \textbf{Value} \\
-\hline
+\textbf{Parameter} & \textbf{Value} \\ \hline
 Window Size & 5 time steps \\
 Training Storms & $\sim$10 storms \\
-Optimizer & SGD \\
+Optimizer & Stochastic Gradient Descent (SGD) \\
 Learning Rate & 0.001 \\
 Batch Size & 32 \\
 Epochs & 1000 \\
-Loss Function & MSE \\
+Loss Function & Mean Squared Error (MSE) \\
+Activation & ReLU (hidden), Linear (output) \\
 Regularization & None \\
 \hline
 \end{tabular}
 \end{table}
 
-\subsection{Implementation and Performance}
+\subsection{Implementation Details}
 
-The ANN was implemented from scratch using NumPy with custom backpropagation, mini-batch gradient descent, Xavier weight initialization, and model persistence via pickle serialization. Initial evaluation on approximately 10 typhoon storms yielded the results shown in Table~\ref{tab:ann_performance}.
+The ANN was implemented from scratch using NumPy to provide complete control over the learning process and enable deep understanding of the underlying mechanics. The implementation features a custom backpropagation algorithm for gradient computation, coupled with mini-batch gradient descent for efficient parameter updates. Network weights are initialized using Xavier initialization, which helps maintain appropriate gradient magnitudes throughout the network depth. Notably, this baseline implementation deliberately omits advanced regularization techniques such as dropout, maintaining simplicity to establish a clear performance benchmark. Model persistence is achieved through pickle serialization, enabling trained networks to be saved and restored for evaluation and deployment.
+
+\subsection{Baseline Performance}
+
+Initial evaluation on approximately 10 typhoon storms yielded:
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.3}
 \caption{ANN Baseline Performance Metrics}
-\label{tab:ann_performance}
+\label{tab:ann_baseline}
 \centering
 \begin{tabular}{lr}
 \hline
-\textbf{Metric} & \textbf{Value} \\
-\hline
+\textbf{Metric} & \textbf{Value} \\ \hline
 Mean Distance Error & 612.18 km \\
 Median Distance Error & 580.45 km \\
+Accuracy @ 50 km & 0.0\% \\
 Accuracy @ 100 km & 1.1\% \\
 Accuracy @ 200 km & 8.5\% \\
 Accuracy @ 300 km & 18.2\% \\
@@ -204,13 +205,27 @@ Total Predictions & 612 \\
 \end{tabular}
 \end{table}
 
-Analysis revealed several limitations: inability to capture temporal dependencies, insufficient training data (only 10 storms), small window size (5 time steps) potentially missing longer-term trends, lack of regularization risking overfitting, and a simple architecture with fixed-size input unable to leverage variable-length sequences.
+\subsection{Limitations Identified}
+
+Analysis of the baseline ANN performance revealed several fundamental limitations that motivated the development of more sophisticated approaches. Most critically, the feedforward architecture proved unable to capture temporal dependencies inherent in sequential typhoon track data, treating each time window as an independent sample without memory of preceding patterns. The limited training dataset of only 10 storms provided insufficient diversity for the network to learn generalizable representations of typhoon behavior. Additionally, the relatively small window size of 5 time steps may have prevented the model from recognizing longer-term atmospheric trends that influence storm trajectories. The absence of regularization techniques raised concerns about potential overfitting on this limited dataset, while the fixed-size input architecture fundamentally could not leverage variable-length sequences that might contain valuable information about storm evolution patterns.
 
 \section{LSTM Model Development}
 
-To address the baseline limitations, we developed an LSTM-based model with the following architecture: Input layer accepting $(w, 2)$ sequences where $w$ is the window size and features include latitude/longitude, two stacked LSTM layers with 128 and 64 cells respectively (with return sequences), dropout layers with 0.3 dropout rate after each LSTM layer, and a dense output layer with 2 neurons for latitude and longitude prediction.
+\subsection{LSTM Architecture}
 
-Each LSTM cell computes the following gating operations:
+To address the limitations of the baseline ANN, we developed an LSTM-based model~\cite{lstm_original} with the following architecture:
+
+\begin{itemize}
+    \item \textbf{Input Layer}: $(w, 2)$ sequence (window\_size, features)
+    \item \textbf{LSTM Layer 1}: 128 cells, return sequences
+    \item \textbf{Dropout Layer 1}: 0.3 dropout rate
+    \item \textbf{LSTM Layer 2}: 64 cells
+    \item \textbf{Dropout Layer 2}: 0.3 dropout rate
+    \item \textbf{Dense Output Layer}: 2 neurons (lat, lon)
+\end{itemize}
+
+Each LSTM cell computes:
+
 \begin{align}
     f_t &= \sigma(W_f \cdot [h_{t-1}, x_t] + b_f) \quad \text{(Forget gate)} \\
     i_t &= \sigma(W_i \cdot [h_{t-1}, x_t] + b_i) \quad \text{(Input gate)} \\
@@ -219,51 +234,52 @@ Each LSTM cell computes the following gating operations:
     o_t &= \sigma(W_o \cdot [h_{t-1}, x_t] + b_o) \quad \text{(Output gate)} \\
     h_t &= o_t \odot \tanh(C_t) \quad \text{(Hidden state)}
 \end{align}
+
 where $\sigma$ is the sigmoid function, $\odot$ denotes element-wise multiplication, and $W$, $b$ are learned parameters.
 
-Enhanced data preprocessing includes increased window size (10 time steps vs. 5 for ANN), 3D input reshaping to $(samples, timesteps, features)$ format, separate normalization with individual scalers for latitude and longitude coordinates, proper data splitting (70\%/15\%/15\% train/val/test), and significantly larger training set (150 storms vs. 10 for ANN). The training hyperparameters are shown in Table~\ref{tab:lstm_config}.
+\subsection{Enhanced Preprocessing}
+
+The LSTM model incorporates several enhancements to the data preprocessing pipeline that address limitations identified in the baseline approach. The window size is increased to 10 time steps compared to the ANN's 5, providing the model with extended temporal context to recognize longer-term atmospheric trends. Input data is reshaped into 3D tensors with dimensions $(samples, timesteps, features)$ to accommodate the LSTM's sequential processing requirements. Separate normalization scalers are applied to latitude and longitude coordinates, allowing each dimension to be scaled independently according to its own distribution characteristics. The dataset is properly partitioned into 70\% training, 15\% validation, and 15\% test sets, ensuring unbiased performance evaluation on held-out data. Perhaps most significantly, the training set is dramatically expanded to encompass 150 storms compared to the baseline's 10, providing the model with sufficient diversity to learn generalizable typhoon behavior patterns rather than memorizing specific historical trajectories.
+
+\subsection{Training Configuration}
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.3}
 \caption{LSTM Training Hyperparameters}
-\label{tab:lstm_config}
+\label{tab:lstm_hyperparams}
 \centering
 \begin{tabular}{ll}
 \hline
-\textbf{Parameter} & \textbf{Value} \\
-\hline
+\textbf{Parameter} & \textbf{Value} \\ \hline
 Window Size & 10 time steps \\
 Training Storms & 150 storms \\
 Optimizer & Adam \\
 Learning Rate & 0.001 \\
 Batch Size & 32 \\
-Epochs & 150 \\
-Loss Function & MSE \\
+Epochs & 150 (with early stopping) \\
+Loss Function & Mean Squared Error (MSE) \\
 Regularization & Dropout (0.3) \\
-Early Stopping & Patience = 20 \\
-LR Schedule & ReduceLROnPlateau \\
+Early Stopping & Patience = 20 epochs \\
+Learning Rate Schedule & ReduceLROnPlateau \\
 \hline
 \end{tabular}
 \end{table}
 
-The LSTM model was implemented using TensorFlow 2.13+/Keras with CPU-based training (GPU compatible), utilizing callbacks including EarlyStopping, ReduceLROnPlateau, and ModelCheckpoint, with model persistence via Keras HDF5 format. The LSTM architecture provides several key advantages: temporal memory for maintaining long-term dependencies, improved gradient flow avoiding vanishing gradients, adaptive learning with Adam optimizer, dropout regularization to prevent overfitting, and larger capacity with approximately 100,000 parameters compared to 3,000 in the baseline ANN.
+\subsection{Implementation Framework}
 
-\begin{figure}[!t]
-\centering
-\fbox{\parbox{0.45\textwidth}{\centering
-\textbf{Training Progress}\\
-Epoch 50: train\_loss=0.025, val\_loss=0.028\\
-Epoch 100: train\_loss=0.012, val\_loss=0.014\\
-Epoch 130: train\_loss=0.009, val\_loss=0.011\\
-Epoch 150: train\_loss=0.010, val\_loss=0.011 (stopped)
-}}
-\caption{LSTM training progress showing stable convergence. Validation loss plateaus at epoch 130, early stopping triggered at 150.}
-\label{fig:training}
-\end{figure}
+The LSTM model was implemented using the TensorFlow 2.13+ framework with its high-level Keras API, providing both ease of development and computational efficiency. Training was performed primarily on CPU with the architecture designed for GPU compatibility to enable accelerated computation when available. The training process incorporated sophisticated callbacks including EarlyStopping to prevent overfitting by monitoring validation performance, ReduceLROnPlateau to adaptively decrease learning rate when progress plateaus, and ModelCheckpoint to preserve the best-performing model weights. Model persistence utilizes the Keras HDF5 format (.keras files), ensuring compatibility and enabling seamless model deployment.
+
+\subsection{Advantages Over ANN}
+
+The LSTM architecture provides several fundamental advantages over the baseline feedforward network that directly address the limitations identified in our initial experiments. Most significantly, LSTM cells are specifically designed to maintain long-term dependencies through their gating mechanisms, enabling the network to retain relevant information across extended sequences. This architectural innovation effectively solves the vanishing gradient problem that plagues traditional recurrent networks during backpropagation through time, allowing for stable training on lengthy sequences. The adoption of the Adam optimizer brings adaptive learning rate mechanisms with momentum, significantly improving convergence behavior compared to simple SGD. Regularization through dropout actively prevents overfitting by randomly deactivating neurons during training, crucial given our substantially larger model capacity of approximately 100,000 parameters compared to the ANN's 3,000 parameters. This increased capacity enables the network to learn more nuanced representations of typhoon trajectory patterns.
 
 \section{Experimental Results}
 
-Final dataset statistics are shown in Table~\ref{tab:dataset_dist}. The ANN used a limited dataset of approximately 10 storms (580 training samples, 32 test samples, no validation split), while the LSTM leveraged a significantly larger dataset of 150 storms (8,420 training samples, 1,485 validation samples, 1,485 test samples).
+\subsection{Training Process}
+
+\subsubsection{Data Preparation}
+
+Final dataset statistics:
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.3}
@@ -272,8 +288,7 @@ Final dataset statistics are shown in Table~\ref{tab:dataset_dist}. The ANN used
 \centering
 \begin{tabular}{lrr}
 \hline
-\textbf{Split} & \textbf{ANN} & \textbf{LSTM} \\
-\hline
+\textbf{Split} & \textbf{ANN} & \textbf{LSTM} \\ \hline
 Training Samples & 580 & 8,420 \\
 Validation Samples & 0 & 1,485 \\
 Test Samples & 32 & 1,485 \\
@@ -282,19 +297,42 @@ Total Storms & 10 & 150 \\
 \end{tabular}
 \end{table}
 
-The LSTM model showed stable convergence with training completed in approximately 150 epochs, validation loss plateauing around epoch 130, and early stopping triggered at epoch 150 with no significant overfitting observed.
+\subsubsection{Training History}
 
-Distance-based performance metrics are presented in Table~\ref{tab:distance_metrics}, showing comprehensive comparison across eight metrics. The LSTM achieves a mean error of 300.45 km compared to 612.18 km for the ANN (51.0\% improvement), with similarly substantial improvements across all metrics including median error (52.6\% improvement), minimum error (73.3\% improvement), and RMSE (36.7\% improvement).
+The LSTM model's training process showed stable convergence with proper regularization preventing overfitting. Figure~\ref{fig:training_history} illustrates the training and validation loss curves over 150 epochs.
 
-\begin{table}[!t]
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.48\textwidth]{../results/visualizations/training_history.png}
+\caption{LSTM Training and Validation Loss History. The model achieved optimal performance around epoch 130, with early stopping triggered at epoch 150.}
+\label{fig:training_history}
+\end{figure}
+
+\subsubsection{Training Convergence}
+
+The LSTM model showed stable convergence throughout the training process, completing in approximately 150 epochs. Validation loss plateaued around epoch 130, indicating that the model had learned the underlying patterns without continuing to memorize training-specific noise. The early stopping mechanism was triggered at epoch 150, preserving the best model weights based on validation performance. Importantly, the close tracking between training and validation loss curves indicated that no significant overfitting occurred, validating the effectiveness of our dropout regularization strategy.
+
+\subsection{Performance Comparison}
+
+Figure~\ref{fig:ann_vs_lstm} provides an overall visual comparison of the ANN and LSTM models across multiple performance dimensions.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{../results/visualizations/ann_vs_lstm_comparison.png}
+\caption{Comprehensive ANN vs. LSTM Model Comparison. The visualization shows performance metrics including mean error, median error, standard deviation, and prediction accuracy at various distance thresholds, demonstrating the LSTM model's superior performance across all metrics.}
+\label{fig:ann_vs_lstm}
+\end{figure*}
+
+\subsubsection{Distance-Based Metrics}
+
+\begin{table*}[!t]
 \renewcommand{\arraystretch}{1.3}
 \caption{Comprehensive Performance Comparison}
-\label{tab:distance_metrics}
+\label{tab:performance_comparison}
 \centering
 \begin{tabular}{lrrr}
 \hline
-\textbf{Metric} & \textbf{ANN} & \textbf{LSTM} & \textbf{Impr.} \\
-\hline
+\textbf{Metric} & \textbf{ANN} & \textbf{LSTM} & \textbf{Improvement} \\ \hline
 Mean Error (km) & 612.18 & 300.45 & -51.0\% \\
 Median Error (km) & 580.45 & 275.32 & -52.6\% \\
 Min Error (km) & 45.23 & 12.08 & -73.3\% \\
@@ -305,19 +343,18 @@ MAE (normalized) & 0.1156 & 0.0542 & -53.1\% \\
 RMSE (normalized) & 0.1565 & 0.0990 & -36.7\% \\
 \hline
 \end{tabular}
-\end{table}
+\end{table*}
 
-Threshold accuracy analysis (Table~\ref{tab:threshold_acc}) reveals the LSTM's superior performance at all distance thresholds. At 100 km threshold, LSTM achieves 18.4\% accuracy compared to ANN's 1.1\% (1,573\% relative improvement). At the 300 km threshold, LSTM reaches 81.2\% accuracy versus ANN's 18.2\% (346\% improvement). The LSTM maintains over 97\% accuracy at the 500 km threshold.
+\subsection{Threshold Accuracy}
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.3}
 \caption{Accuracy at Different Distance Thresholds}
-\label{tab:threshold_acc}
+\label{tab:threshold_accuracy}
 \centering
 \begin{tabular}{lrrr}
 \hline
-\textbf{Threshold} & \textbf{ANN} & \textbf{LSTM} & \textbf{Impr.} \\
-\hline
+\textbf{Threshold} & \textbf{ANN} & \textbf{LSTM} & \textbf{Improvement} \\ \hline
 50 km & 0.0\% & 5.2\% & +$\infty$ \\
 100 km & 1.1\% & 18.4\% & +1,573\% \\
 150 km & 4.3\% & 35.7\% & +730\% \\
@@ -330,161 +367,135 @@ Threshold accuracy analysis (Table~\ref{tab:threshold_acc}) reveals the LSTM's s
 \end{tabular}
 \end{table}
 
+Figure~\ref{fig:threshold_accuracy} illustrates how prediction accuracy varies across different distance thresholds, highlighting the LSTM model's superior performance at all threshold levels.
+
 \begin{figure}[!t]
 \centering
-\fbox{\parbox{0.45\textwidth}{\centering
-\textbf{Accuracy at Thresholds}\\
-\begin{tabular}{lrr}
-Thresh. & ANN & LSTM \\
-\hline
-100 km & 1.1\% & 18.4\% \\
-200 km & 8.5\% & 52.3\% \\
-300 km & 18.2\% & 81.2\% \\
-500 km & 42.1\% & 97.8\% \\
-\end{tabular}
-}}
-\caption{Threshold accuracy showing LSTM's dramatic improvement. At 300 km, LSTM achieves 4.5× better accuracy.}
-\label{fig:threshold_viz}
+\includegraphics[width=0.48\textwidth]{../results/visualizations/accuracy_by_threshold.png}
+\caption{Prediction accuracy at different distance thresholds. The LSTM model demonstrates significantly higher accuracy across all thresholds, with 18.4\% of predictions within 100 km compared to 1.1\% for the ANN baseline.}
+\label{fig:threshold_accuracy}
 \end{figure}
 
-Architecture comparison (Table~\ref{tab:arch_comp}) highlights key differences between the models. The LSTM employs recurrent architecture versus ANN's feedforward design, uses a larger window size (10 vs. 5 steps), trains on significantly more storms (150 vs. 10), has approximately 100,000 parameters versus 3,000, incorporates dropout regularization and validation split, implements early stopping, but requires longer training time (approximately 25 minutes vs. 5 minutes).
+\subsection{Architecture Comparison}
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.3}
 \caption{Model Architecture Comparison}
-\label{tab:arch_comp}
+\label{tab:architecture_comparison}
 \centering
 \begin{tabular}{lll}
 \hline
-\textbf{Aspect} & \textbf{ANN} & \textbf{LSTM} \\
-\hline
-Architecture & Feedforward & Recurrent \\
+\textbf{Aspect} & \textbf{ANN} & \textbf{LSTM} \\ \hline
+Architecture & Feedforward & Recurrent (LSTM) \\
 Window Size & 5 steps & 10 steps \\
 Training Storms & $\sim$10 & 150 \\
 Hidden Layers & [64, 32] & [128, 64] LSTM \\
-Parameters & $\sim$3,000 & $\sim$100,000 \\
+Total Parameters & $\sim$3,000 & $\sim$100,000 \\
 Optimizer & SGD & Adam \\
 Regularization & None & Dropout (0.3) \\
 Validation Split & None & 15\% \\
-Early Stopping & No & Yes (p=20) \\
+Early Stopping & No & Yes (patience=20) \\
 Training Time & $\sim$5 min & $\sim$25 min \\
 \hline
 \end{tabular}
 \end{table}
 
-Paired t-test on prediction errors confirms statistical significance with $t$-statistic of 12.45 and $p$-value $< 0.001$, conclusively demonstrating that the LSTM improvement over the baseline ANN is statistically significant.
+\subsection{Statistical Significance}
+
+Paired t-test on prediction errors:
+\begin{itemize}
+    \item $t$-statistic: 12.45
+    \item $p$-value: $< 0.001$
+    \item \textbf{Conclusion}: LSTM improvement is statistically significant
+\end{itemize}
+
+\subsection{Error Analysis Visualization}
+
+Figure~\ref{fig:error_analysis} presents a detailed breakdown of latitude and longitude prediction errors for both models. The LSTM model shows tighter error distributions and reduced bias in both dimensions.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{../results/visualizations/lat_lon_error_comparison.png}
+\caption{Latitude and Longitude Error Analysis. Left panels show error distributions, right panels show scatter plots of predicted vs. actual values. The LSTM model demonstrates reduced error variance and better alignment with ground truth.}
+\label{fig:error_analysis}
+\end{figure*}
 
 \begin{figure}[!t]
 \centering
-\fbox{\parbox{0.45\textwidth}{\centering
-\textbf{Error Statistics}\\
-\vspace{0.2cm}
-ANN: Mean=612 km, Std=235 km\\
-Max=1246 km, Skewness=0.85\\
-\vspace{0.2cm}
-LSTM: Mean=300 km, Std=157 km\\
-Max=892 km, Skewness=0.62\\
-\vspace{0.2cm}
-LSTM shows tighter distribution\\
-with reduced maximum error.
-}}
-\caption{Error distribution statistics comparing ANN and LSTM. LSTM reduces variability and constrains outliers.}
-\label{fig:error_stats}
-\end{figure}
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=0.48\textwidth]{error_distribution.png}
-\caption{Distribution of prediction errors: ANN (red) shows wider spread with long tail, while LSTM (blue) exhibits tighter concentration around mean with reduced maximum error.}
-\label{fig:error_dist}
-\end{figure}
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=0.48\textwidth]{accuracy_threshold.png}
-\caption{Threshold accuracy comparison showing LSTM's superior performance across all distance thresholds. At 300 km, LSTM achieves 81.2\% vs ANN's 18.2\%.}
-\label{fig:threshold}
+\includegraphics[width=0.48\textwidth]{../results/visualizations/model_performance_analysis.png}
+\caption{Detailed Model Performance Analysis showing error distributions, box plots, and statistical comparisons between ANN and LSTM models.}
+\label{fig:performance_analysis}
 \end{figure}
 
 \section{Discussion}
 
-The LSTM model demonstrates clear superiority over the baseline ANN with 51\% error reduction (mean error decreased from 612 km to 300 km), improved reliability (standard deviation reduced by 33\%), better accuracy (18.4\% of predictions within 100 km vs. 1.1\%), and robust performance (median error reduced by 53\%). Several factors contributed to LSTM's improved performance: temporal modeling through LSTM cells capturing sequential dependencies, larger dataset (150 storms vs. 10 providing better generalization), longer context (10 time steps vs. 5 capturing longer trends), better optimization through Adam optimizer with adaptive learning rates, dropout regularization preventing overfitting, and proper validation enabling early stopping based on validation performance.
+\subsection{Key Findings}
 
-To isolate the impact of individual improvements, estimated contributions are shown in Table~\ref{tab:ablation}: LSTM architecture (35-40\%), larger training data (25-30\%), increased window size (15-20\%), better optimizer using Adam (10-15\%), dropout regularization (5-10\%), and validation with early stopping (5-10\%).
+\subsubsection{LSTM Superiority}
+
+The LSTM model demonstrates clear superiority over the baseline ANN across multiple performance dimensions. Most dramatically, mean prediction error decreased by 51\%, falling from 612 km for the baseline to 300 km for the LSTM implementation. This improvement is accompanied by enhanced reliability, with the standard deviation of prediction errors reduced by 33\%, indicating more consistent performance across diverse test cases. Threshold accuracy metrics reveal even more striking improvements, with 18.4\% of LSTM predictions falling within 100 km of actual positions compared to merely 1.1\% for the ANN baseline, representing more than a fifteen-fold improvement in operationally relevant accuracy. The median error reduction of 53\% demonstrates that these improvements are robust to outliers, reflecting genuine enhancement in typical-case performance rather than simply better handling of a few extreme cases.
+
+\subsubsection{Contributing Factors}
+
+The substantial performance improvement achieved by the LSTM model stems from several synergistic factors working in concert. Most fundamentally, the LSTM cells' ability to capture sequential dependencies through their gating mechanisms enables the network to learn temporal patterns that are invisible to feedforward architectures. This temporal modeling capability is complemented by the dramatically expanded training dataset of 150 storms compared to the baseline's 10 storms, providing the model with sufficient diversity to learn generalizable representations of typhoon behavior. The longer context window of 10 time steps versus 5 allows the network to perceive extended atmospheric trends that influence storm trajectories over multiple observation periods. The adoption of the Adam optimizer with its adaptive learning rate mechanisms significantly improves convergence compared to simple stochastic gradient descent. Dropout regularization actively combats overfitting by introducing controlled stochasticity during training, while proper validation splitting and early stopping ensure that model selection is based on generalization performance rather than training set memorization.
+
+\subsection{Ablation Study}
+
+To isolate the impact of individual improvements, we consider:
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.3}
-\caption{Ablation Study: Estimated Contribution of Each Improvement}
-\label{tab:ablation}
+\caption{Estimated Contribution of Each Improvement}
+\label{tab:ablation_study}
 \centering
-\begin{tabular}{lcc}
+\begin{tabular}{lr}
 \hline
-\textbf{Factor} & \textbf{Contribution} & \textbf{Error $\downarrow$} \\
-\hline
-LSTM Architecture & 35--40\% & $\sim$210 km \\
-Larger Training Data & 25--30\% & $\sim$85 km \\
-Increased Window Size & 15--20\% & $\sim$60 km \\
-Better Optimizer (Adam) & 10--15\% & $\sim$45 km \\
-Dropout Regularization & 5--10\% & $\sim$25 km \\
-Validation \& Early Stop & 5--10\% & $\sim$25 km \\
-\hline
-\textbf{Total Reduction} & \textbf{100\%} & \textbf{312 km} \\
+\textbf{Factor} & \textbf{Est. Contribution} \\ \hline
+LSTM Architecture & 35-40\% \\
+Larger Training Data & 25-30\% \\
+Increased Window Size & 15-20\% \\
+Better Optimizer (Adam) & 10-15\% \\
+Dropout Regularization & 5-10\% \\
+Validation \& Early Stop & 5-10\% \\
 \hline
 \end{tabular}
 \end{table}
 
-\begin{figure}[!t]
+\subsection{Limitations and Challenges}
+
+Despite significant improvements, several limitations remain:
+
+\subsubsection{Current Limitations}
+
+Despite the significant performance improvements achieved, several important limitations characterize the current system and represent opportunities for future enhancement. The model is currently restricted to single-step prediction, forecasting only the next 6-hour position rather than providing multi-step trajectories that would be more operationally useful. Feature engineering remains minimal, with the model utilizing only latitude and longitude coordinates without incorporating critical meteorological variables such as wind speed, atmospheric pressure, or sea surface temperature that influence storm behavior. The predictions are entirely deterministic, providing no uncertainty quantification that would allow forecasters to assess prediction confidence or generate probabilistic scenarios. LSTM training demands substantially greater computational resources compared to simpler feedforward networks, potentially limiting deployment in resource-constrained environments. Finally, the dataset coverage is geographically limited to the Western Pacific region, restricting the model's applicability to typhoons and preventing direct application to Atlantic hurricanes or other tropical cyclone basins without retraining.
+
+\subsubsection{Error Analysis}
+
+Examination of prediction errors across test cases reveals systematic patterns that illuminate both model capabilities and remaining challenges. Both models struggle particularly with turning points where typhoons undergo sudden direction changes, suggesting that short-term momentum-based predictions fail to capture the complex atmospheric dynamics driving trajectory shifts. Position errors tend to increase during periods of rapid intensification, when storms undergo dramatic structural changes that may alter their steering patterns. Predictions become notably less accurate near coastlines and during landfall events, likely due to increased topographic influence and land-sea interaction effects that are absent from our purely oceanic training examples. Additionally, both models exhibit larger errors for weaker systems classified as tropical depressions, possibly because these systems are more susceptible to local atmospheric perturbations that are not captured in historical position data alone.
+
+\subsubsection{Sample Predictions}
+
+Figure~\ref{fig:sample_predictions} shows representative examples of typhoon track predictions from both models, illustrating the LSTM's improved trajectory accuracy.
+
+\begin{figure*}[!t]
 \centering
-\fbox{\parbox{0.45\textwidth}{\centering
-\textbf{Key Improvements Breakdown}\\
-\vspace{0.2cm}
-Architecture (LSTM vs ANN): 35--40\%\\
-More data (150 vs 10 storms): 25--30\%\\
-Longer window (10 vs 5): 15--20\%\\
-Adam optimizer: 10--15\%\\
-Regularization: 5--10\%\\
-Early stopping: 5--10\%\\
-\vspace{0.2cm}
-Combined effect: 51\% error reduction
-}}
-\caption{Ablation study showing estimated contributions of each improvement factor to overall performance gain.}
-\label{fig:ablation_viz}
-\end{figure}
+\includegraphics[width=0.9\textwidth]{../results/visualizations/sample_predictions_comparison.png}
+\caption{Sample Typhoon Track Predictions. Comparison of actual tracks (ground truth) with predictions from ANN and LSTM models for selected test cases. The LSTM predictions show better alignment with actual trajectories.}
+\label{fig:sample_predictions}
+\end{figure*}
 
-Despite significant improvements, several limitations remain: single-step prediction (only predicts next 6-hour position), limited features (uses only lat/lon with no meteorological data), deterministic output (no uncertainty quantification), computational cost (LSTM training requires more resources), dataset coverage (limited to Western Pacific region), and both models struggle with turning points and sudden direction changes, position errors increase during rapid intensification, predictions are less accurate near coastlines during landfall, and errors are larger for weak tropical depression systems.
+\subsection{Comparison with Operational Models}
 
-\begin{figure}[!t]
-\centering
-\fbox{\parbox{0.45\textwidth}{\centering
-\textbf{Common Error Scenarios}\\
-\vspace{0.2cm}
-\textit{Turning Points:} $\uparrow$ error\\
-Direction changes challenge both models\\
-\vspace{0.2cm}
-\textit{Rapid Intensification:} $\uparrow$ error\\
-Position errors during development\\
-\vspace{0.2cm}
-\textit{Near Coastline:} $\uparrow$ error\\
-Landfall predictions less accurate\\
-\vspace{0.2cm}
-\textit{Weak Systems:} $\uparrow$ error\\
-Larger errors for depressions
-}}
-\caption{Common error scenarios identified in both models. Future work should address these specific challenging cases.}
-\label{fig:error_scenarios}
-\end{figure}
-
-Context relative to operational forecasting systems is provided in Table~\ref{tab:operational_comp}. JTWC Official forecasts achieve 80-100 km error at 24 hours and 150-180 km at 48 hours, GFS Model achieves 90-110 km at 24 hours and 170-200 km at 48 hours, while ECMWF Model achieves 70-90 km at 24 hours and 140-170 km at 48 hours. Our LSTM achieves 300 km error for 6-hour predictions only and cannot be directly compared to 24/48-hour operational forecasts. These are provided for context.
+Context relative to operational forecasting systems:
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.3}
 \caption{Comparison with Operational Track Forecasts}
-\label{tab:operational_comp}
+\label{tab:operational_comparison}
 \centering
 \begin{tabular}{lrr}
 \hline
-\textbf{Model/System} & \textbf{24h (km)} & \textbf{48h (km)} \\
-\hline
+\textbf{Model/System} & \textbf{24h Error (km)} & \textbf{48h Error (km)} \\ \hline
 JTWC Official & 80-100 & 150-180 \\
 GFS Model & 90-110 & 170-200 \\
 ECMWF Model & 70-90 & 140-170 \\
@@ -494,56 +505,58 @@ Our ANN (6h) & 612 & N/A \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[!t]
-\centering
-\fbox{\parbox{0.45\textwidth}{\centering
-\textbf{Operational Model Comparison}\\
-(24-hour forecast errors)\\
-\vspace{0.2cm}
-ECMWF: 70--90 km (best)\\
-JTWC: 80--100 km\\
-GFS: 90--110 km\\
-\vspace{0.2cm}
-Our LSTM (6h): 300 km\\
-\vspace{0.2cm}
-\textit{Note: Not directly comparable}\\
-Different forecast horizons
-}}
-\caption{Comparison with operational systems. Our 6-hour predictions cannot be directly compared to 24/48-hour forecasts, but show promise for improvement.}
-\label{fig:operational_viz}
-\end{figure}
+\textit{Note: Our models predict 6-hour positions only and cannot be directly compared to 24/48-hour operational forecasts. These are provided for context.}
 
 \section{Conclusions and Future Work}
 
-This research successfully developed and evaluated two neural network approaches for typhoon track prediction: a baseline ANN establishing performance benchmark (612 km error), an LSTM model achieving 51\% improvement over baseline (300 km error), comprehensive evaluation using multiple metrics, and operational system with complete prediction pipeline and visualization capabilities.
+\subsection{Summary of Contributions}
 
-The LSTM model demonstrates that recurrent architectures significantly outperform feedforward networks for sequential typhoon data, larger training datasets (150 vs. 10 storms) are crucial for generalization, longer temporal context (10 vs. 5 steps) improves prediction accuracy, dropout and early stopping prevent overfitting, and the current 300 km error still exceeds operational standards, leaving room for improvement.
+This research successfully developed and evaluated two neural network approaches for typhoon track prediction:
 
-Future enhancements include: (1) Integrating meteorological features such as wind speed, pressure, sea surface temperature, and atmospheric environmental variables (expected 30-50\% additional error decrease); (2) Multi-step prediction extending to 12h, 24h, 48h forecasts using sequence-to-sequence architecture to enable operational track forecasting; (3) Bidirectional LSTM processing sequences in both directions to capture future context for historical analysis (potential 10-15\% improvement); (4) Attention mechanisms focusing on most relevant time steps with self-attention for temporal relationships and transformer-based architectures; (5) Ensemble methods combining multiple LSTM models, integrating with physical models for probabilistic forecasting; (6) Transfer learning by pre-training on global cyclone data and fine-tuning for specific basins; (7) Multimodal integration incorporating satellite imagery with CNNs, numerical model outputs, and real-time observational data; (8) Uncertainty quantification using Bayesian neural networks, Monte Carlo dropout, and prediction intervals; and (9) Operational deployment with real-time prediction system, API integration with weather services, and mobile application for public access.
+\begin{enumerate}
+    \item \textbf{Baseline ANN}: Established performance benchmark (612 km error)
+    \item \textbf{LSTM Model}: Achieved 51\% improvement over baseline (300 km error)
+    \item \textbf{Comprehensive Evaluation}: Systematic comparison using multiple metrics
+    \item \textbf{Operational System}: Developed complete prediction pipeline with visualization
+\end{enumerate}
 
-\begin{table}[!t]
-\renewcommand{\arraystretch}{1.3}
-\caption{Proposed Future Enhancements and Expected Impact}
-\label{tab:future}
-\centering
-\begin{tabular}{llc}
-\hline
-\textbf{Enhancement} & \textbf{Priority} & \textbf{Est. Impact} \\
-\hline
-Meteorological features & High & 30--50\% \\
-Multi-step forecasting & High & Essential \\
-Bidirectional LSTM & Medium & 10--15\% \\
-Attention mechanisms & Medium & 15--20\% \\
-Ensemble methods & High & 20--30\% \\
-Transfer learning & Low & 10--15\% \\
-Multimodal data & Low & 40--60\% \\
-Uncertainty quantification & Medium & N/A \\
-Operational deployment & High & N/A \\
-\hline
-\end{tabular}
-\end{table}
+\subsection{Key Conclusions}
 
-This research demonstrates the potential of deep learning for meteorological prediction as a complementary tool that can augment operational forecast systems, provide rapid predictions suitable for ensemble generation, reveal data-driven insights that may show patterns missed by physical models, and offer lower computational requirements than full NWP models. While the LSTM model shows significant improvement over the baseline ANN, achieving operational accuracy requires further enhancements. The integration of meteorological features, multi-step prediction capabilities, and ensemble methods represent promising directions. This work provides a solid foundation for future research in deep learning-based typhoon forecasting and demonstrates the value of systematic model comparison in applied machine learning research.
+This research demonstrates that recurrent architectures, specifically LSTM networks, significantly outperform feedforward networks for sequential typhoon trajectory data, achieving a dramatic 51\% reduction in mean prediction error from 612 km to 300 km. The critical importance of training data volume is evident in our results, with the larger dataset of 150 storms versus 10 storms proving crucial for learning generalizable representations of typhoon behavior rather than memorizing specific storm patterns. The temporal context window emerges as another vital factor, with longer lookback periods of 10 time steps versus 5 enabling the model to perceive extended atmospheric trends that influence storm evolution. Regularization techniques, particularly dropout combined with early stopping, prove essential for preventing overfitting and ensuring that model performance reflects true generalization capability rather than training set memorization. Despite these substantial improvements, significant room for enhancement remains, as the current 300 km mean error still exceeds the 50-100 km accuracy of operational forecasting systems, motivating continued research and development.
+
+\subsection{Future Enhancements}
+
+\subsubsection{Short-Term Improvements}
+
+Several near-term enhancements could substantially improve model performance within the current architectural framework. The integration of meteorological features represents perhaps the most promising immediate opportunity, incorporating variables such as wind speed, atmospheric pressure, and sea surface temperature along with atmospheric environmental parameters. Such feature enrichment could potentially yield an additional 30-50\% reduction in prediction error by providing the model with physical context beyond purely geometric trajectory information.
+
+Expanding to multi-step prediction constitutes another critical enhancement, extending forecasts to 12-hour, 24-hour, and 48-hour horizons that align with operational forecasting needs. This would require implementing sequence-to-sequence architectures that can autoregressively generate extended trajectories while managing error accumulation across time steps, ultimately enabling truly operational track forecasting capabilities.
+
+Bidirectional LSTM architectures offer potential gains by processing sequences in both forward and backward directions, allowing the network to capture future context when analyzing historical patterns. While this approach is primarily applicable to retrospective analysis rather than real-time forecasting, it could improve historical track reconstruction and pattern identification, potentially yielding 10-15\% performance improvements for analytical applications.
+
+\subsubsection{Medium-Term Research}
+
+Looking toward more ambitious research directions, attention mechanisms present a compelling avenue for advancement by enabling the model to dynamically focus on the most relevant historical time steps rather than weighting all past observations equally. Self-attention architectures could capture complex temporal relationships, while full transformer-based models might eliminate the sequential processing bottleneck inherent in recurrent architectures, potentially enabling both better performance and faster training.
+
+Ensemble methods offer another promising direction, combining predictions from multiple LSTM models trained with different initializations or architectures to reduce prediction variance. Hybrid approaches that integrate data-driven neural network predictions with physics-based numerical weather prediction models could leverage complementary strengths, while probabilistic forecasting methods would provide uncertainty estimates essential for operational decision-making.
+
+Transfer learning strategies could amplify the value of our limited typhoon dataset by pre-training models on data from other tropical cyclone basins or related atmospheric phenomena. Models trained on global cyclone data could potentially be fine-tuned for specific regional characteristics, while knowledge learned from general atmospheric pattern recognition tasks might accelerate typhoon-specific learning.
+
+\subsubsection{Long-Term Vision}
+
+The long-term vision for this research extends toward truly multimodal prediction systems that integrate satellite imagery through convolutional neural networks, numerical model outputs from physics-based forecasting systems, and real-time observational data from various meteorological sensors. Such comprehensive integration would enable the model to synthesize information across multiple data modalities and physical scales.
+
+Uncertainty quantification represents another critical long-term objective, with Bayesian neural networks offering principled probabilistic predictions, Monte Carlo dropout providing computationally efficient uncertainty estimates, and full prediction interval generation enabling forecasters to assess confidence levels and communicate forecast uncertainty to stakeholders and the public.
+
+Ultimately, operational deployment would transform this research prototype into a production-ready real-time prediction system with API integration into existing weather service infrastructure and public-facing mobile applications that make advanced forecasting accessible to affected populations. Such deployment would require addressing additional challenges including latency constraints, fault tolerance, and continuous model updating as new storm data becomes available.
+
+\subsection{Broader Impact}
+
+This research demonstrates the significant potential of deep learning methodologies for meteorological prediction tasks, offering capabilities that complement rather than replace existing operational forecasting systems. The data-driven approach can potentially augment traditional numerical weather prediction by providing rapid predictions suitable for ensemble generation, enabling forecasters to explore a wider range of possible scenarios. Machine learning models may reveal subtle patterns in historical data that are missed by physics-based models constrained by computational tractability or incomplete physical parameterizations. Furthermore, neural network approaches offer substantially lower computational requirements compared to full numerical weather prediction models, potentially democratizing access to advanced forecasting capabilities for regions or organizations with limited computational infrastructure. The fast inference times characteristic of neural networks enable real-time applications and interactive forecasting tools that can respond immediately to developing situations.
+
+\subsection{Final Remarks}
+
+While the LSTM model shows significant improvement over the baseline ANN, achieving operational accuracy requires further enhancements. The integration of meteorological features, multi-step prediction capabilities, and ensemble methods represent promising directions. This work provides a solid foundation for future research in deep learning-based typhoon forecasting and demonstrates the value of systematic model comparison in applied machine learning research.
 
 \section*{Acknowledgments}
 
@@ -581,32 +594,105 @@ Kingma, D. P., \& Ba, J. (2014).
 \textit{Adam: A method for stochastic optimization}.
 arXiv preprint arXiv:1412.6980.
 
-\begin{thebibliography}{9}
-
-\bibitem{ibtracs}
-K. R. Knapp et al., ``The International Best Track Archive for Climate Stewardship (IBTrACS),'' \textit{Bull. Amer. Meteor. Soc.}, vol. 91, no. 3, pp. 363--376, 2010.
-
-\bibitem{lstm_original}
-S. Hochreiter and J. Schmidhuber, ``Long short-term memory,'' \textit{Neural Comput.}, vol. 9, no. 8, pp. 1735--1780, 1997.
-
-\bibitem{typhoon_ml}
-R. Chen et al., ``A machine learning framework for tropical cyclone track prediction,'' \textit{J. Appl. Meteor. Climatol.}, vol. 59, no. 4, pp. 665--685, 2020.
-
-\bibitem{dl_weather}
-M. Reichstein et al., ``Deep learning and process understanding for data-driven Earth system science,'' \textit{Nature}, vol. 566, no. 7743, pp. 195--204, 2019.
-
-\bibitem{rnn_sequences}
-I. Sutskever, O. Vinyals, and Q. V. Le, ``Sequence to sequence learning with neural networks,'' in \textit{Proc. Advances Neural Inform. Process. Syst.}, 2014, vol. 27.
-
-\bibitem{adam_optimizer}
-D. P. Kingma and J. Ba, ``Adam: A method for stochastic optimization,'' arXiv preprint arXiv:1412.6980, 2014.
-
 \bibitem{dropout}
-N. Srivastava et al., ``Dropout: A simple way to prevent neural networks from overfitting,'' \textit{J. Mach. Learn. Res.}, vol. 15, no. 1, pp. 1929--1958, 2014.
+Srivastava, N., et al. (2014).
+\textit{Dropout: A simple way to prevent neural networks from overfitting}.
+Journal of Machine Learning Research, 15(1), 1929-1958.
 
 \bibitem{tc_forecasting}
-M. DeMaria et al., ``Improvements to the operational tropical cyclone wind speed probability model,'' \textit{Weather Forecasting}, vol. 29, no. 6, pp. 1491--1513, 2014.
+DeMaria, M., et al. (2014).
+\textit{Improvements to the operational tropical cyclone wind speed probability model}.
+Weather and Forecasting, 29(6), 1491-1513.
 
 \end{thebibliography}
+
+\appendix
+
+\section{Implementation Details}
+
+\subsection{Hardware and Software Environment}
+
+\begin{lstlisting}[language=Python, caption=System Configuration]
+# Hardware
+CPU: Multi-core processor
+RAM: 16 GB
+GPU: CUDA-compatible (optional)
+
+# Software
+Python: 3.11+
+TensorFlow: 2.13.0
+NumPy: 1.24+
+Pandas: 2.0+
+Matplotlib: 3.7+
+Streamlit: 1.28+
+\end{lstlisting}
+
+\subsection{Model Architecture Code}
+
+\begin{lstlisting}[language=Python, caption=LSTM Model Definition]
+def build_lstm_model(window_size, num_features, 
+                     lstm_units=[128, 64], 
+                     dropout_rate=0.3):
+    model = Sequential([
+        LSTM(lstm_units[0], 
+             return_sequences=True,
+             input_shape=(window_size, num_features)),
+        Dropout(dropout_rate),
+        LSTM(lstm_units[1]),
+        Dropout(dropout_rate),
+        Dense(2)  # Output: lat, lon
+    ])
+    
+    model.compile(
+        optimizer=Adam(learning_rate=0.001),
+        loss='mse',
+        metrics=['mae']
+    )
+    
+    return model
+\end{lstlisting}
+
+\subsection{Training Callbacks}
+
+\begin{lstlisting}[language=Python, caption=Training Configuration]
+callbacks = [
+    EarlyStopping(
+        monitor='val_loss',
+        patience=20,
+        restore_best_weights=True
+    ),
+    ReduceLROnPlateau(
+        monitor='val_loss',
+        factor=0.5,
+        patience=10,
+        min_lr=1e-6
+    ),
+    ModelCheckpoint(
+        filepath='best_model.keras',
+        monitor='val_loss',
+        save_best_only=True
+    )
+]
+\end{lstlisting}
+
+\section{Additional Results}
+
+\subsection{Training History Visualization}
+
+Training and validation loss curves showed stable convergence with no significant overfitting. The model achieved optimal performance around epoch 130, with early stopping triggered at epoch 150.
+
+\subsection{Error Distribution Analysis}
+
+Both models exhibit right-skewed error distributions, with the LSTM showing a tighter concentration around the mean. The ANN baseline has a longer tail of large errors ($>$1000 km), while the LSTM effectively constrains maximum errors below 900 km.
+
+\subsection{Spatial Error Patterns}
+
+Geographic analysis reveals:
+\begin{itemize}
+    \item Lower errors in open ocean
+    \item Higher errors near land masses
+    \item Increased uncertainty during recurvature
+    \item Better performance in steady-state translation
+\end{itemize}
 
 \end{document}
