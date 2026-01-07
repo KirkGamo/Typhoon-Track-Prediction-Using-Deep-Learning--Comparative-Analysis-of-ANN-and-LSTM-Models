@@ -44,6 +44,10 @@ env/
 /data/*.nc
 /data/*.zip
 
+# Large dataset files
+ibtracs.WP.list.v04r01.csv
+results/evaluations/*.csv
+
 # OS
 .DS_Store
 Thumbs.db
