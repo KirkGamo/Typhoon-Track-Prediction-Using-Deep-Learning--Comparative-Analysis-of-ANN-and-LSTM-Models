@@ -5,9 +5,15 @@ Main application script integrating ANN-based prediction with geospatial visuali
 
 import numpy as np
 import os
-from data_preprocessing import TyphoonDataProcessor
-from ann_model import ArtificialNeuralNetwork
-from visualization import TyphoonVisualizer
+import sys
+
+# Add parent directory to path for imports
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
+from src.data_preprocessing import TyphoonDataProcessor
+from src.ann_model import ArtificialNeuralNetwork
+from src.visualization import TyphoonVisualizer
+from config import IBTRACS_CSV, ANN_MODELS_DIR
 
 
 def display_storm_list(storms_df, max_display=20):
@@ -82,7 +88,7 @@ def train_model_mode(processor):
     model.train(X_train, y_train, epochs=epochs, batch_size=32, verbose=True)
     
     # Save model
-    model_path = 'typhoon_ann_model.pkl'
+    model_path = os.path.join(ANN_MODELS_DIR, 'typhoon_ann_model.pkl')
     model.save_model(model_path)
     
     # Plot training history
@@ -102,7 +108,7 @@ def prediction_mode(processor, model=None, window_size=5):
     
     # Load model if not provided
     if model is None:
-        model_path = 'typhoon_ann_model.pkl'
+        model_path = os.path.join(ANN_MODELS_DIR, 'typhoon_ann_model.pkl')
         if not os.path.exists(model_path):
             print(f"Error: Model file '{model_path}' not found!")
             print("Please train a model first using option 1.")
@@ -204,11 +210,11 @@ def main():
     print("=" * 80)
     
     # Initialize data processor
-    csv_file = 'ibtracs.WP.list.v04r01.csv'
+    csv_file = IBTRACS_CSV
     
     if not os.path.exists(csv_file):
         print(f"\nError: Data file '{csv_file}' not found!")
-        print("Please ensure the IBTrACS dataset is in the current directory.")
+        print("Please ensure the IBTrACS dataset is in the data/ directory.")
         return
     
     processor = TyphoonDataProcessor(csv_file)

@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*_backup.ipynb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Model artifacts (keep organized ones in models/)
+/*.pkl
+/*.keras
+/*.h5
+/*_model_*
+
+# Results (keep organized ones in results/)
+/*.png
+/*.jpg
+/*.html
+/*.csv
+/*.txt
+
+# Data (too large for git)
+/data/*.csv
+/data/*.nc
+/data/*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+temp/
+tmp/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Keep important organized directories
+!models/ann/.gitkeep
+!models/lstm/.gitkeep
+!results/visualizations/.gitkeep
+!results/predictions/.gitkeep
+!results/evaluations/.gitkeep
+!data/.gitkeep

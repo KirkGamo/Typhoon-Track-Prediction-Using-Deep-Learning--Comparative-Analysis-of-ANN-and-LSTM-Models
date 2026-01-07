@@ -7,10 +7,16 @@ import streamlit as st
 import numpy as np
 import pandas as pd
 import os
+import sys
 import time
-from data_preprocessing import TyphoonDataProcessor
-from ann_model import ArtificialNeuralNetwork
-from visualization import TyphoonVisualizer
+
+# Add parent directory to path for imports
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
+from src.data_preprocessing import TyphoonDataProcessor
+from src.ann_model import ArtificialNeuralNetwork
+from src.visualization import TyphoonVisualizer
+from config import IBTRACS_CSV, ANN_MODELS_DIR, VISUALIZATIONS_DIR, PREDICTIONS_DIR
 import matplotlib.pyplot as plt
 from streamlit_folium import folium_static
 

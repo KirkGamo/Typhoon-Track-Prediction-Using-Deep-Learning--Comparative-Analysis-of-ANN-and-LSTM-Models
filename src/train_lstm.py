@@ -6,11 +6,16 @@ Comprehensive training with proper data handling and model evaluation
 import numpy as np
 import pandas as pd
 import os
+import sys
 import pickle
 from datetime import datetime
 
-from data_preprocessing_lstm import EnhancedTyphoonDataProcessor
-from lstm_model import LSTMTyphoonModel
+# Add parent directory to path
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from src.data_preprocessing_lstm import EnhancedTyphoonDataProcessor
+from src.lstm_model import LSTMTyphoonModel
+from config import IBTRACS_CSV, LSTM_MODELS_DIR
 
 
 def main():
@@ -19,7 +24,7 @@ def main():
     print("=" * 70)
     
     # Configuration
-    CSV_PATH = 'ibtracs.WP.list.v04r01.csv'
+    CSV_PATH = IBTRACS_CSV
     WINDOW_SIZE = 10  # Increased from 5
     LSTM_UNITS = [128, 64]  # Two LSTM layers
     DROPOUT_RATE = 0.3
@@ -29,7 +34,7 @@ def main():
     
     # Model save path
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    model_save_path = f'lstm_model_{timestamp}'
+    model_save_path = os.path.join(LSTM_MODELS_DIR, f'lstm_model_{timestamp}')
     
     # Step 1: Load and prepare data
     print("\n[1/4] Loading data...")
