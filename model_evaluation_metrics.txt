@@ -1,0 +1,36 @@
+============================================================
+ANN MODEL PERFORMANCE EVALUATION SUMMARY
+============================================================
+
+Total Storms Evaluated.................. 30
+Total Predictions....................... 1265
+Average MSE............................. 21.4086
+Average MAE............................. 3.6071
+Average RMSE............................ 4.3740
+Mean Distance Error (km)................ 614.0036
+Median Distance Error (km).............. 612.3998
+Min Distance Error (km)................. 11.0329
+Max Distance Error (km)................. 4281.6204
+
+============================================================
+PERCENTILE STATISTICS
+============================================================
+10th percentile: 267.99 km
+25th percentile: 376.92 km
+50th percentile: 540.84 km
+75th percentile: 767.81 km
+90th percentile: 949.58 km
+95th percentile: 1118.30 km
+99th percentile: 2297.47 km
+
+============================================================
+ACCURACY BY THRESHOLD
+============================================================
+Within  50 km:   0.40% of predictions
+Within 100 km:   1.11% of predictions
+Within 150 km:   2.92% of predictions
+Within 200 km:   4.98% of predictions
+Within 250 km:   8.54% of predictions
+Within 300 km:  13.04% of predictions
+Within 400 km:  28.06% of predictions
+Within 500 km:  44.43% of predictions
